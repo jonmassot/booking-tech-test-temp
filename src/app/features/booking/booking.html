@@ -1,0 +1,52 @@
+<h1>Book a flight</h1>
+
+<!--
+  TODO (candidate): wire this form to the component and PricingService.
+  - Replace the HTTP call in PricingService with a hardcoded mock (keep the same signature).
+  - Bind the inputs (reactive or template-driven form), call the service on submit/change.
+  - Render the result in the "Your price" card; show loading, empty and error states.
+-->
+
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Select your options</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form id="booking-form" novalidate>
+      <mat-form-field appearance="outline">
+        <mat-label>Class</mat-label>
+        <mat-select name="travelClass" value="economy">
+          <mat-option value="economy">Economy</mat-option>
+          <mat-option value="premium-economy">Premium economy</mat-option>
+          <mat-option value="business">Business</mat-option>
+          <mat-option value="first">First</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Checked bags</mat-label>
+        <input matInput name="bags" type="number" min="0" max="5" value="0" />
+      </mat-form-field>
+
+      <mat-checkbox name="loungeAccess">Lounge access</mat-checkbox>
+
+      <button mat-flat-button type="submit">Get price</button>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+<mat-card id="price-result" appearance="outlined" aria-live="polite">
+  <mat-card-header>
+    <mat-card-title>Your price</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <!-- TODO: loading state -->
+    <mat-progress-bar class="loading" mode="indeterminate" hidden></mat-progress-bar>
+
+    <!-- TODO: error state -->
+    <p class="error" role="alert" hidden>Could not retrieve the price.</p>
+
+    <!-- TODO: result -->
+    <p class="price"><span class="amount">--</span> <span class="currency"></span></p>
+  </mat-card-content>
+</mat-card>

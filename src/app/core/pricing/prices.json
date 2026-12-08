@@ -1,0 +1,25 @@
+{
+  "economy": {
+    "baseFare": 400,
+    "baggageFees": {
+      "none": 0,
+      "standard": 20
+    },
+    "loungeFee": 0
+  },
+  "business": {
+    "baseFare": 800,
+    "baggageFees": {
+      "standard": 20,
+      "premium": 50
+    },
+    "loungeFee": 50
+  },
+  "first": {
+    "baseFare": 1600,
+    "baggageFees": {
+      "premium": 0
+    },
+    "loungeFee": 0
+  }
+}

@@ -1,0 +1,19 @@
+:host {
+  display: grid;
+  gap: 1.5rem;
+}
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 360px;
+  padding-top: 1rem;
+}
+button {
+  justify-self: start;
+}
+.price {
+  font: var(--mat-sys-headline-medium);
+}
+.error {
+  color: var(--mat-sys-error);
+}

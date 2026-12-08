@@ -1,0 +1,35 @@
+<h1>Your booking summary</h1>
+
+<!--
+  TODO (candidate):
+  - Show the price, the currency and the selection (class, bags, lounge access).
+  - "Change my selection" goes back to the booking form, pre-filled.
+  - Handle the case where there is no selection (refresh, direct URL).
+-->
+
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Price</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <p class="price"><span class="amount">--</span> <span class="currency"></span></p>
+  </mat-card-content>
+</mat-card>
+
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Your selection</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <mat-list>
+      <mat-list-item><span matListItemTitle>Class</span><span matListItemLine class="class">--</span></mat-list-item>
+      <mat-divider />
+      <mat-list-item><span matListItemTitle>Checked bags</span><span matListItemLine class="bags">--</span></mat-list-item>
+      <mat-divider />
+      <mat-list-item><span matListItemTitle>Lounge access</span><span matListItemLine class="lounge">--</span></mat-list-item>
+    </mat-list>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-stroked-button type="button">Change my selection</button>
+  </mat-card-actions>
+</mat-card>
