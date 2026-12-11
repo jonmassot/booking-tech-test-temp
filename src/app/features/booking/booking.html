@@ -12,10 +12,10 @@
     <mat-card-title>Select your options</mat-card-title>
   </mat-card-header>
   <mat-card-content>
-    <form id="booking-form" novalidate>
+    <form (ngSubmit)="onSubmit()" id="booking-form" [formGroup]="bookingForm">
       <mat-form-field appearance="outline">
         <mat-label>Class</mat-label>
-        <mat-select name="travelClass" value="economy">
+        <mat-select [formControl]="travelClassFc" name="travelClass" value="economy">
           <mat-option value="economy">Economy</mat-option>
           <mat-option value="premium-economy">Premium economy</mat-option>
           <mat-option value="business">Business</mat-option>
@@ -25,10 +25,15 @@
 
       <mat-form-field appearance="outline">
         <mat-label>Checked bags</mat-label>
-        <input matInput name="bags" type="number" min="0" max="5" value="0" />
+        <input matInput [formControl]="checkedBagsFc" name="checkedBags" type="number" min="0" max="5" value="0" />
       </mat-form-field>
 
-      <mat-checkbox name="loungeAccess">Lounge access</mat-checkbox>
+      <mat-form-field appearance="outline">
+        <mat-label>Premium bags</mat-label>
+        <input matInput [formControl]="premiumBagsFc" name="premiumBags" type="number" min="0" max="5" value="0" />
+      </mat-form-field>
+
+      <mat-checkbox [formControl]="loungeAccessFc" name="loungeAccess">Lounge access</mat-checkbox>
 
       <button mat-flat-button type="submit">Get price</button>
     </form>
@@ -41,12 +46,20 @@
   </mat-card-header>
   <mat-card-content>
     <!-- TODO: loading state -->
-    <mat-progress-bar class="loading" mode="indeterminate" hidden></mat-progress-bar>
+  
 
     <!-- TODO: error state -->
     <p class="error" role="alert" hidden>Could not retrieve the price.</p>
 
     <!-- TODO: result -->
-    <p class="price"><span class="amount">--</span> <span class="currency"></span></p>
+     @if (price$ | async; as price) {
+      <p class="price">
+        <span class="amount">{{ price?.amount }}</span> 
+        <span class="currency">{{ price?.currency }}</span>
+      </p>
+     }
+     @else {
+      <mat-progress-bar class="loading" mode="indeterminate" hidden></mat-progress-bar>
+     }
   </mat-card-content>
 </mat-card>
